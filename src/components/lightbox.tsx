@@ -37,11 +37,11 @@ export function Lightbox({ open, src, alt, onClose, isVideo, videoUrl }: Lightbo
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/40 p-6 backdrop-blur"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/40 p-4 md:p-6 backdrop-blur"
       onClick={onClose}
     >
       <div
-        className="relative max-h-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-white shadow-[0_30px_80px_rgba(217,138,163,0.2)]"
+        className="relative flex max-h-[90vh] w-full max-w-5xl items-center justify-center overflow-hidden rounded-3xl border border-border bg-white shadow-[0_30px_80px_rgba(217,138,163,0.2)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -58,11 +58,18 @@ export function Lightbox({ open, src, alt, onClose, isVideo, videoUrl }: Lightbo
             controls
             autoPlay
             loop
-            className="h-full w-full bg-black object-contain"
+            playsInline
+            className="max-h-[80vh] max-w-full bg-black object-contain"
             poster={src}
           />
         ) : (
-          <Image src={src} alt={alt} width={1280} height={720} className="h-full w-full object-contain" />
+          <Image
+            src={src}
+            alt={alt}
+            width={1280}
+            height={720}
+            className="max-h-[80vh] w-auto max-w-full object-contain"
+          />
         )}
       </div>
     </div>
