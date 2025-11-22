@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import { HighlightPills } from "@/components/highlight-pills";
 import { PageHero } from "@/components/page-hero";
+import { ServiceGallery } from "@/components/service-gallery";
 import { BRAND, CTA_COPY } from "@/lib/site";
 import { composeWhatsAppLink } from "@/lib/whatsapp";
 import { serviceDetails } from "@/data/content";
@@ -87,33 +87,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             title="Gallery Inspiration"
             subtitle="Snapshots of the luxe artistry, textures, and finishing touches our clients adore."
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {service.gallery.map((media) => (
-              <div key={media.src} className="relative overflow-hidden rounded-3xl border border-border bg-white">
-                {media.isVideo && media.videoUrl ? (
-                  <video
-                    className="h-full w-full object-cover"
-                    controls
-                    playsInline
-                    poster={media.src}
-                  >
-                    <source src={media.videoUrl} />
-                    Your browser does not support embedded videos.
-                  </video>
-                ) : (
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={media.src}
-                      alt={media.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <ServiceGallery items={service.gallery} />
         </div>
       </Container>
     </div>
