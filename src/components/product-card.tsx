@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { BRAND } from "@/lib/site";
+import { composeWhatsAppLink } from "@/lib/whatsapp";
 
 interface ProductCardProps {
   slug: string;
@@ -12,6 +14,10 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ slug, title, description, image, className, linkLabel = "Order Now" }: ProductCardProps) {
+  const whatsappLink = composeWhatsAppLink(
+    `Hello ${BRAND.name}, I'd love to order the ${title} from your boutique. Could you share availability and delivery options?`
+  );
+
   return (
     <article
       className={cn(
@@ -35,7 +41,9 @@ export function ProductCard({ slug, title, description, image, className, linkLa
         <p className="text-sm text-muted/80 line-clamp-3">{description}</p>
         <div className="pt-2">
           <Link
-            href={`/products/${slug}`}
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full border border-border px-6 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-ink transition hover:border-accent hover:bg-accent hover:text-white"
             aria-label={`${linkLabel} - ${title}`}
           >
